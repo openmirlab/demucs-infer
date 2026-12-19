@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `apply_model` moves the model to the device and sets eval mode once per call
+  instead of once per shift and per segment. The repeated calls changed nothing
+  but walked every parameter and module for each 7.8 s segment. A 270 s track on
+  an RTX 4090 now separates about 4-5% faster (htdemucs 3.41 -> 3.27 s,
+  htdemucs_ft 11.24 -> 10.65 s, three interleaved rounds); peak GPU memory is
+  unchanged (0.58 GB) and outputs are bit-identical (full-track comparison of
+  both models, seeded shifts, and the committed baseline's synthetic clips).
+
 ## [4.4.0]
 
 ### Fixed
