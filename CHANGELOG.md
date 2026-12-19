@@ -1,15 +1,19 @@
 # Changelog
 
-## Unreleased — distribution policy
-
-- Stop publishing new versions to PyPI; GitHub source is the maintained installation channel. GitHub release CI continues to run verification and build checks.
-
 All notable changes to demucs-infer will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [4.5.0] - 2026-12-19
+
+### Distribution
+
+- Stop publishing new versions to PyPI; GitHub source is the maintained installation channel. GitHub release CI continues to run verification and build checks.
+- CI runs the Python 3.8-3.12 matrix on `ubuntu-24.04`, because `ubuntu-latest`
+  (Ubuntu 26.04) no longer provides Python 3.8 or 3.9.
 
 ### Added
 
