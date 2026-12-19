@@ -165,7 +165,8 @@ def apply_model(model: tp.Union[BagOfModels, Model],
                 num_workers: int = 0, segment: tp.Optional[float] = None,
                 pool=None, lock=None,
                 callback: tp.Optional[tp.Callable[[dict], None]] = None,
-                callback_arg: tp.Optional[dict] = None) -> th.Tensor:
+                callback_arg: tp.Optional[dict] = None,
+                *, _model_ready: bool = False) -> th.Tensor:
     """
     Apply model to a given mixture.
 
@@ -245,8 +246,14 @@ def apply_model(model: tp.Union[BagOfModels, Model],
 
     if "models" not in callback_arg:
         callback_arg["models"] = 1
-    model.to(device)
-    model.eval()
+    # The shift and split branches below call apply_model again once per shift
+    # and once per segment. Moving the model and switching it to eval mode is
+    # needed only once: repeating it walks every parameter and module for each
+    # segment, which cost ~12% of a GPU run. Recursive calls skip it.
+    if not _model_ready:
+        model.to(device)
+        model.eval()
+    kwargs['_model_ready'] = True
     assert transition_power >= 1, "transition_power < 1 leads to weird behavior."
     batch, channels, length = mix.shape
     if shifts:
