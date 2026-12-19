@@ -15,6 +15,8 @@ PUBLIC_MODEL_STEMS = {
     "cdx23_dnr": ("music", "sfx", "speech"),
     "msst_htdemucs_vocals": ("vocals", "other"),
     "drumsep": ("bombo", "redoblante", "platillos", "toms"),
+    "filosax_saxophone": ("Sax", "BackingMono"),
+    "htdemucs_6s_guitar_ft": ("drums", "bass", "other", "vocals", "guitar", "piano"),
 }
 
 
@@ -73,6 +75,7 @@ def test_readme_model_and_manual_download_tables_match_registry():
         "ebf34a2db", "ebf34a2d",
         "cdx23_dnr_a", "cdx23_dnr_b", "cdx23_dnr_c",
         "msst_htdemucs_vocals_state",
+        "filosax_demucs_v3", "htdemucs_6s_guitar_ft_state",
     ):
         artifact = registry.artifacts[artifact_id]
         assert artifact.path in readme

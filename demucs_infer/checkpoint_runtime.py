@@ -252,6 +252,10 @@ class CheckpointRuntime:
 
         model = self._build_architecture(recipe.architecture)
         state = torch.load(path, map_location="cpu", weights_only=True)
+        # Training checkpoints keep the weights under model_state_dict next to
+        # optimizer and scaler state; plain state_dicts are used as they are.
+        if isinstance(state.get("model_state_dict"), dict):
+            state = state["model_state_dict"]
         incompatible = model.load_state_dict(state, strict=True)
         if incompatible.missing_keys or incompatible.unexpected_keys:
             raise ValueError(f"strict checkpoint load mismatch: {incompatible}")

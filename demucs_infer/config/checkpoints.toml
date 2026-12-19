@@ -505,3 +505,42 @@ format = "state_dict"
 stems = ["vocals", "other"]
 display_name = "MSST HTDemucs Vocals"
 architecture = { name = "HTDemucs", kwargs = { channels = 48, growth = 2, nfft = 4096, wiener_iters = 0, end_iters = 0, wiener_residual = false, cac = true, depth = 4, rewrite = true, multi_freqs = [], multi_freqs_depth = 3, freq_emb = 0.2, emb_scale = 10, emb_smooth = true, kernel_size = 8, stride = 4, time_stride = 2, context = 1, context_enc = 0, norm_starts = 4, norm_groups = 4, dconv_mode = 3, dconv_depth = 2, dconv_comp = 8, dconv_init = 0.001, bottom_channels = 512, t_layers = 5, t_hidden_scale = 4.0, t_heads = 8, t_dropout = 0.0, t_layer_scale = true, t_gelu = true, t_emb = "sin", t_max_positions = 10000, t_max_period = 10000.0, t_weight_pos_embed = 1.0, t_cape_mean_normalize = true, t_cape_augment = true, t_cape_glob_loc_scale = [5000.0, 1.0, 1.4], t_sin_random_shift = 0, t_norm_in = true, t_norm_in_group = false, t_group_norm = false, t_norm_first = true, t_norm_out = true, t_weight_decay = 0.0, t_sparse_self_attn = false, t_sparse_cross_attn = false, t_mask_type = "diag", t_mask_random_seed = 42, t_sparse_attn_window = 400, t_global_window = 100, t_sparsity = 0.95, t_auto_sparsity = false, t_cross_first = false, rescale = 0.1, sources = ["vocals", "other"], samplerate = 44100, audio_channels = 2, segment = 11 } }
+
+[[artifacts]]
+id = "filosax_demucs_v3"
+signature = "filosax_demucs_v3"
+path = "filosax_demucs_v3_14.22_SDR.th"
+urls = ["https://huggingface.co/xavriley/demucs_v3_saxophone_separation/resolve/21b4b76b6544aa157db6ed34b9e062674e4d5f16/filosax_demucs_v3_14.22_SDR.th"]
+sha256 = "4a801bc00f0e21d476edef1d9fa25dbcb088e3bae0a4092e590167ae26dbe360"
+license = "MIT"
+provenance = "xavriley/demucs_v3_saxophone_separation"
+source_revision = "21b4b76b6544aa157db6ed34b9e062674e4d5f16"
+updated_at = "2026-12-19"
+
+[[artifacts]]
+id = "htdemucs_6s_guitar_ft_state"
+signature = "htdemucs_6s_guitar_ft_state"
+path = "guitar_htdemucs_6s.pt"
+urls = ["https://huggingface.co/adityalakhani/htdemucs-6s-guitar-ft/resolve/9d3ade84a6985d8e8d3cd50ba87288fc9570e2c4/guitar_htdemucs_6s.pt"]
+sha256 = "4fde369e41582ba5c2759b6ab926a44af467c64d4566bf914374ab267b19260e"
+license = "Apache-2.0"
+provenance = "adityalakhani/htdemucs-6s-guitar-ft"
+source_revision = "9d3ade84a6985d8e8d3cd50ba87288fc9570e2c4"
+updated_at = "2026-12-19"
+
+[[models]]
+name = "filosax_saxophone"
+aliases = []
+components = ["filosax_demucs_v3"]
+format = "demucs_package"
+stems = ["Sax", "BackingMono"]
+display_name = "Filosax Saxophone (Demucs v3)"
+
+[[models]]
+name = "htdemucs_6s_guitar_ft"
+aliases = []
+components = ["htdemucs_6s_guitar_ft_state"]
+format = "state_dict"
+stems = ["drums", "bass", "other", "vocals", "guitar", "piano"]
+display_name = "HTDemucs 6s Guitar Fine-tune"
+architecture = { name = "HTDemucs", kwargs = { sources = ["drums", "bass", "other", "vocals", "guitar", "piano"], audio_channels = 2, samplerate = 44100, segment = "39/5", channels = 48, growth = 2, nfft = 4096, wiener_iters = 0, end_iters = 0, wiener_residual = false, cac = true, depth = 4, rewrite = true, multi_freqs = [], multi_freqs_depth = 3, freq_emb = 0.2, emb_scale = 10, emb_smooth = true, kernel_size = 8, stride = 4, time_stride = 2, context = 1, context_enc = 0, norm_starts = 4, norm_groups = 4, dconv_mode = 3, dconv_depth = 2, dconv_comp = 8, dconv_init = 0.001, bottom_channels = 0, t_layers = 5, t_hidden_scale = 4.0, t_heads = 8, t_dropout = 0.02, t_layer_scale = true, t_gelu = true, t_emb = "sin", t_max_positions = 10000, t_max_period = 10000.0, t_weight_pos_embed = 1.0, t_cape_mean_normalize = true, t_cape_augment = true, t_cape_glob_loc_scale = [5000.0, 1.0, 1.4], t_sin_random_shift = 0, t_norm_in = true, t_norm_in_group = false, t_group_norm = false, t_norm_first = true, t_norm_out = true, t_weight_decay = 0.0, t_sparse_self_attn = false, t_sparse_cross_attn = false, t_mask_type = "diag", t_mask_random_seed = 42, t_sparse_attn_window = 400, t_global_window = 100, t_sparsity = 0.95, t_auto_sparsity = false, t_cross_first = false, rescale = 0.1 } }
