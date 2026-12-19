@@ -26,9 +26,9 @@ def test_package_config_is_shipped_and_complete():
     config = validate_checkpoint_config()
     assert config["package"]["name"] == "demucs-infer"
     assert config["schema"]["version"] == 2
-    assert len(config["artifacts"]) == 34
-    assert len(config["models"]) == 17
-    assert len(checkpoint_catalog()) == 34
+    assert len(config["artifacts"]) == 36
+    assert len(config["models"]) == 19
+    assert len(checkpoint_catalog()) == 36
     assert all(item["url"].startswith("https://") for item in checkpoint_catalog().values())
 
 

@@ -355,6 +355,8 @@ platillos = cymbals.
 | `cdx23_dnr` | Three-component CDX23 DnR bag | music, sfx, speech | not stated |
 | `msst_htdemucs_vocals` | MSST HTDemucs vocals state dict | vocals, other | MIT |
 | `drumsep` | DrumSep (`49469ca8`) | bombo, redoblante, platillos, toms | MIT |
+| `filosax_saxophone` | Riley & Dixon (SMC 2024) Demucs v3 saxophone model | Sax, BackingMono | MIT |
+| `htdemucs_6s_guitar_ft` | Guitar fine-tune of `htdemucs_6s` (training checkpoint); use the `guitar` stem, the others are weaker than stock `htdemucs_6s` | drums, bass, other, vocals, guitar, piano | Apache-2.0 |
 
 ```python
 from demucs_infer.pretrained import get_model
@@ -636,6 +638,8 @@ every row listed for that recipe.
 | `cdx23_dnr` component B | `cdx23_dnr_b-dbb4db15.th` | https://github.com/ZFTurbo/MVSEP-CDX23-Cinematic-Sound-Demixing/releases/download/v.1.0.0/97d170e1-dbb4db15.th |
 | `cdx23_dnr` component C | `cdx23_dnr_c-e41a5468.th` | https://github.com/ZFTurbo/MVSEP-CDX23-Cinematic-Sound-Demixing/releases/download/v.1.0.0/97d170e1-e41a5468.th |
 | `msst_htdemucs_vocals` | `model_vocals_htdemucs_sdr_8.78.ckpt` | https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.0/model_vocals_htdemucs_sdr_8.78.ckpt |
+| `filosax_saxophone` | `filosax_demucs_v3_14.22_SDR.th` | https://huggingface.co/xavriley/demucs_v3_saxophone_separation/resolve/21b4b76b6544aa157db6ed34b9e062674e4d5f16/filosax_demucs_v3_14.22_SDR.th |
+| `htdemucs_6s_guitar_ft` | `guitar_htdemucs_6s.pt` | https://huggingface.co/adityalakhani/htdemucs-6s-guitar-ft/resolve/9d3ade84a6985d8e8d3cd50ba87288fc9570e2c4/guitar_htdemucs_6s.pt |
 
 The registry verifies every file before loading. A wrong or incomplete file is
 rejected rather than used. Official Meta and DrumSep artifacts follow the same

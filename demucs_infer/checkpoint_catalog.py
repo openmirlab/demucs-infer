@@ -10,6 +10,7 @@ Reads: config/checkpoints.toml.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path, PureWindowsPath
 from types import MappingProxyType
 import typing as tp
@@ -41,7 +42,7 @@ _HTDEMUCS_INT_FIELDS = {
     "audio_channels", "bottom_channels", "channels", "context", "context_enc",
     "dconv_comp", "dconv_depth", "dconv_mode", "depth", "emb_scale",
     "end_iters", "growth", "kernel_size", "multi_freqs_depth", "nfft",
-    "norm_groups", "norm_starts", "samplerate", "segment", "stride",
+    "norm_groups", "norm_starts", "samplerate", "stride",
     "t_global_window", "t_heads", "t_layers", "t_mask_random_seed",
     "t_max_positions", "t_sin_random_shift", "t_sparse_attn_window",
     "time_stride", "wiener_iters",
@@ -51,10 +52,13 @@ _HTDEMUCS_FLOAT_FIELDS = {
     "t_max_period", "t_sparsity", "t_weight_decay", "t_weight_pos_embed",
 }
 _HTDEMUCS_STRING_FIELDS = {"t_emb", "t_mask_type"}
+# segment is an int number of seconds, or an exact "numerator/denominator" string
+# so a recipe can carry the same Fraction(39, 5) that Meta's own models store.
+_HTDEMUCS_SEGMENT_FIELD = "segment"
 _HTDEMUCS_LIST_FIELDS = {"multi_freqs", "sources", "t_cape_glob_loc_scale"}
 _HTDEMUCS_FIELDS = (
     _HTDEMUCS_BOOL_FIELDS | _HTDEMUCS_INT_FIELDS | _HTDEMUCS_FLOAT_FIELDS
-    | _HTDEMUCS_STRING_FIELDS | _HTDEMUCS_LIST_FIELDS
+    | _HTDEMUCS_STRING_FIELDS | _HTDEMUCS_LIST_FIELDS | {_HTDEMUCS_SEGMENT_FIELD}
 )
 
 
@@ -194,6 +198,20 @@ def _parse_weights(value, component_count, owner):
     return tuple(rows)
 
 
+def _parse_segment(item, owner):
+    if type(item) is int and item > 0:
+        return item
+    if isinstance(item, str):
+        parts = item.split("/")
+        if len(parts) == 2 and all(part.isdigit() for part in parts) and int(parts[1]) > 0:
+            value = Fraction(int(parts[0]), int(parts[1]))
+            if value > 0:
+                return value
+    raise ValueError(
+        f"{owner} HTDemucs field segment must be a positive int or a 'numerator/denominator' string"
+    )
+
+
 def _parse_architecture(value, owner):
     if value is None:
         return None
@@ -222,6 +240,7 @@ def _parse_architecture(value, owner):
         if type(item) is not int:
             raise ValueError(f"{owner} HTDemucs field {field} must be int")
         normalized[field] = item
+    normalized[_HTDEMUCS_SEGMENT_FIELD] = _parse_segment(kwargs[_HTDEMUCS_SEGMENT_FIELD], owner)
     for field in _HTDEMUCS_FLOAT_FIELDS:
         item = kwargs[field]
         if isinstance(item, bool) or not isinstance(item, (int, float)):

@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `filosax_saxophone`: Riley & Dixon's Demucs v3 (HDemucs) saxophone model from SMC 2024
+  (stems `Sax`, `BackingMono`; MIT), a Meta-style package that loads as is.
+- `htdemucs_6s_guitar_ft`: adityalakhani's guitar fine-tune of `htdemucs_6s` (Apache-2.0).
+  It ships as a training checkpoint, so `state_dict` recipes now unwrap `model_state_dict`
+  when present. Only its `guitar` stem is the intended output: on a 270 s test track the
+  six stems sum back to the mix at 7.6 dB SNR, against 17.8 dB for stock `htdemucs_6s`.
+- `state_dict` architecture recipes accept `segment` as an exact `"numerator/denominator"`
+  string (here `"39/5"`, Meta's stored value) besides an int.
+
+Both were downloaded from commit-pinned Hugging Face URLs, SHA-256 verified, and on a
+270 s track on CUDA their output is bit-identical to the authors' own loading recipes.
+
 ### Changed
 
 - `apply_model` moves the model to the device and sets eval mode once per call
