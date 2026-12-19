@@ -13,7 +13,7 @@ jobs:
     # Test-gate (constitution art.7 amendment, ADOPT campaign P5): nothing
     # passing across every Python version this package advertises.
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 or 3.9
     strategy:
       fail-fast: false
       matrix:
